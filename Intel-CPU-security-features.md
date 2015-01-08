@@ -1,6 +1,7 @@
 # Intel CPU security features
 
 ## Intel CPU history
+  * Cannonlake (Skymont)
   * Skylake
   * Broadwell
   * Haswell
