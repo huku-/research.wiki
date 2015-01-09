@@ -20,6 +20,10 @@
   * 8008
 
 ## Intel CPU security features
-Intel MPX (Memory Protection Extensions) ([PDF](https://software.intel.com/sites/default/files/managed/0d/53/319433-022.pdf))
+SMAP (Supervisor Mode Access Protection)
 
-Intel SGX (Software Guard Extensions) ([PDF](https://software.intel.com/sites/default/files/329298-001.pdf))
+SMEP (Supervisor Mode Execution Protection)
+
+MPX (Memory Protection Extensions) ([PDF](https://software.intel.com/sites/default/files/managed/0d/53/319433-022.pdf))
+
+SGX (Software Guard Extensions) ([PDF](https://software.intel.com/sites/default/files/329298-001.pdf))
