@@ -2,26 +2,48 @@
 
 List of Intel CPU security features along with short descriptions taken from the Intel manuals.
 
+### NXE/XD (No-Execute Enable/Execute Disable) ([PDF](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html))
+
+Regarding **IA32_EFER MSR** and **NXE** (Volume 3A, 4-4, Paragraph 4.1.3):
+
+> **IA32_EFER.NXE** enables execute-disable access rights for PAE paging and
+IA-32e paging. If **IA32_EFER.NXE = 1**, instructions fetches can be prevented
+from specified linear addresses (even if data reads from the addresses are
+allowed).
+
+> **IA32_EFER.NXE** has no effect with 32-bit paging. Software that wants to use
+this feature to limit instruction fetches from readable pages must use either
+PAE paging or IA-32e paging.
+
+Regarding the **XD** bit (Volume 3A, 4-17, Table 4-11):
+
+> If **IA32_EFER.NXE = 1**, execute-disable (if 1, instruction fetches are not
+allowed from the 4-KByte page controlled by this entry; see Section 4.6);
+otherwise, reserved (must be 0).
+
+
 ### SMAP (Supervisor Mode Access Protection) ([PDF](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html))
 
-**CR4.SMAP** allows pages to be protected from supervisor-mode data accesses. If
+> **CR4.SMAP** allows pages to be protected from supervisor-mode data accesses. If
 **CR4.SMAP = 1**, software operating in supervisor mode cannot access data at
 linear addresses that are accessible in user mode. Software can override this
 protection by setting **EFLAGS.AC**. Section 4.6 explains how access rights are
 determined, including the definition of supervisor-mode accesses and user-mode
 accessibility.
 
+
 ### SMEP (Supervisor Mode Execution Protection) ([PDF](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html))
 
-**CR4.SMEP** allows pages to be protected from supervisor-mode instruction
+> **CR4.SMEP** allows pages to be protected from supervisor-mode instruction
 fetches. If **CR4.SMEP = 1**, software operating in supervisor mode cannot fetch
 instructions from linear addresses that are accessible in user mode. Section
 4.6 explains how access rights are determined, including the definition of
 supervisor-mode accesses and user-mode accessibility.
 
+
 ### MPX (Memory Protection Extensions) ([PDF](https://software.intel.com/sites/default/files/managed/0d/53/319433-022.pdf))
 
-Intel MPX introduces new bounds registers and new instructions that operate on
+> Intel MPX introduces new bounds registers and new instructions that operate on
 bounds registers. Intel MPX allows an OS to support user mode software
 (operating at **CPL = 3**) and supervisor mode software (**CPL < 3**) to add
 memory protection capability against buffer overrun. It provides controls to
@@ -31,9 +53,10 @@ pointers, and allow software to check memory references against the bounds
 associated with the pointer to prevent out of bound memory access (thus
 preventing buffer overflow).
 
+
 ### SGX (Software Guard Extensions) ([PDF](https://software.intel.com/sites/default/files/329298-001.pdf))
 
-These extensions allow an application to instantiate a protected container,
+> These extensions allow an application to instantiate a protected container,
 referred to as an enclave. An enclave is a protected area in the application’s
 address space (see Figure 1-1), which provides confidentiality and integrity
 even in the presence of privileged malware. Accesses to the enclave memory area
