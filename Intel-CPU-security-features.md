@@ -15,7 +15,7 @@ allowed).
 this feature to limit instruction fetches from readable pages must use either
 PAE paging or IA-32e paging.
 
-Regarding the **XD** bit (Volume 3A, 4-17, Table 4-11):
+Regarding **XD** (Volume 3A, 4-17, Table 4-11):
 
 > If **IA32_EFER.NXE = 1**, execute-disable (if 1, instruction fetches are not
 allowed from the 4-KByte page controlled by this entry; see Section 4.6);
@@ -24,21 +24,21 @@ otherwise, reserved (must be 0).
 
 ### SMAP (Supervisor Mode Access Protection) ([PDF](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html))
 
+Quoting Volume 3A, 4-3, Paragraph 4.1.3:
+
 > **CR4.SMAP** allows pages to be protected from supervisor-mode data accesses. If
 **CR4.SMAP = 1**, software operating in supervisor mode cannot access data at
 linear addresses that are accessible in user mode. Software can override this
-protection by setting **EFLAGS.AC**. Section 4.6 explains how access rights are
-determined, including the definition of supervisor-mode accesses and user-mode
-accessibility.
+protection by setting **EFLAGS.AC**.
 
 
 ### SMEP (Supervisor Mode Execution Protection) ([PDF](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html))
 
+Quoting Volume 3A, 4-3, Paragraph 4.1.3:
+
 > **CR4.SMEP** allows pages to be protected from supervisor-mode instruction
 fetches. If **CR4.SMEP = 1**, software operating in supervisor mode cannot fetch
-instructions from linear addresses that are accessible in user mode. Section
-4.6 explains how access rights are determined, including the definition of
-supervisor-mode accesses and user-mode accessibility.
+instructions from linear addresses that are accessible in user mode.
 
 
 ### MPX (Memory Protection Extensions) ([PDF](https://software.intel.com/sites/default/files/managed/0d/53/319433-022.pdf))
