@@ -2,9 +2,21 @@
 
 List of Intel CPU security features along with short descriptions taken from the Intel manuals.
 
+
+### WP (Write Protect) ([PDF](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html))
+
+Quoting Volume 3A, 4-3, Paragraph 4.1.3:
+
+> **CR0.WP** allows pages to be protected from supervisor-mode writes. If 
+**CR0.WP = 0**, supervisor-mode write accesses are allowed to linear addresses
+with read-only access rights; if **CR0.WP = 1**, they are not (User-mode write
+accesses are never allowed to linear addresses with read-only access rights,
+regardless of the value of CR0.WP).
+
+
 ### NXE/XD (No-Execute Enable/Execute Disable) ([PDF](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html))
 
-Regarding **IA32_EFER MSR** and **NXE** (Volume 3A, 4-4, Paragraph 4.1.3):
+Regarding **IA32_EFER MSR** and **NXE** (Volume 3A, 4-3, Paragraph 4.1.3):
 
 > **IA32_EFER.NXE** enables execute-disable access rights for PAE paging and
 IA-32e paging. If **IA32_EFER.NXE = 1**, instructions fetches can be prevented
