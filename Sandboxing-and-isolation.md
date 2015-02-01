@@ -35,7 +35,7 @@ per subsystem are given below.
   Does it protect against VM space exhaustion via **MEM_NORESERVE**?
 
 Multiple routes of action may be taken when a resource violation is detected.
-The most straightforward action is kill the offending process. A better
+The most straightforward action is to kill the offending process. A better
 idea involves a monitoring application that sends a **SIGSTOP** and saves
 a snapshot of the process causing the violation for later analysis.
 
