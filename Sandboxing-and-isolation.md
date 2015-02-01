@@ -25,7 +25,9 @@ per subsystem are given below.
   * [memory](http://lxr.free-electrons.com/source/Documentation/cgroups/memory.txt)
   
   The memory subsystem can be used to limit user memory available to a thread,
-  as well as the total consumption of kernel memory.
+  as well as the total consumption of kernel memory. By monitoring for abrupt 
+  increase in RSS size and looking for memory patterns, it may be possible to 
+  detect heap spray attacks in browsers.
 
   > RSS pages are accounted at page\_fault unless they've already been accounted
   for earlier.
