@@ -1,19 +1,20 @@
-# Sandboxing and isolation
+# 1. Unixoids
 
-## 1. Unixoids
 
-### 1.1 Common techniques
+## 1.1 Common techniques
 
-#### 1.1.1 Resource limits
+
+### 1.1.1 Resource limits
 
 Make sure the product of **RLIMIT_NPROC * RLIMIT_NOFILE** is quite low, so that
 a user cannot conduct file descriptor exhaustion attacks (yes, they can lead to
 elevation of privilege).
 
 
-### 1.2 Linux specific mechanisms
+## 1.2 Linux specific mechanisms
 
-#### 1.2.1 Control groups
+
+### 1.2.1 Control groups
 
 It's not clear if **cgroups** were designed with security in mind. Nevertheless,
 they allow for fine grained control of resources offered to groups of system
@@ -37,6 +38,6 @@ idea involves a monitoring application that sends a **SIGSTOP** and saves
 a snapshot of the process causing the violation for later analysis.
 
 
-### 1.3 Apple MacOS X
+## 1.3 Apple MacOS X
 
-## 2. Microsoft Windows
+# 2. Microsoft Windows
