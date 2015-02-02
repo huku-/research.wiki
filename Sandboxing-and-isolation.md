@@ -34,11 +34,16 @@ per subsystem are given below.
 
   Does it protect against VM space exhaustion via **MEM_NORESERVE**?
 
-Multiple routes of action may be taken when a resource violation is detected.
-The most straightforward action is to kill the offending process. A better
-idea involves a monitoring application that sends a **SIGSTOP** and saves
-a snapshot of the process causing the violation for later analysis.
+  * [freezer](https://www.kernel.org/doc/Documentation/cgroups/freezer-subsystem.txt)
 
+  The various **cgroup** subsystems discussed above constitute a powerful tool
+  for isolating resource usage and detecting certain types of anomalies in
+  running processes. Multiple routes of action may be taken when a resource 
+  violation is detected. The most straightforward action is to kill the
+  offending process. A better idea involves a monitoring application that sends
+  a **SIGSTOP** and saves a snapshot of the process causing the violation for
+  later analysis. The **freezer** subsystem can achieve exactly that without 
+  using signals thus avoiding certain problems associated with them.
 
 ## 1.3 Apple MacOS X
 
