@@ -13,37 +13,41 @@ elevation of privilege).
 
 ## 1.2 Linux specific mechanisms
 
+This section contains notes on various Linux kernel features used by
+[LXC](https://linuxcontainers.org/).
+
 
 ### 1.2.1 Control groups
 
-It's not clear if **cgroups** were designed with security in mind. Nevertheless,
-they allow for fine grained control of resources offered to groups of system
-threads. Careful partitioning of resources may, in turn, allow for applying
-strict policies to processes thus hardening the exploitation process. Some ideas
-per subsystem are given below.
-
   * [memory](http://lxr.free-electrons.com/source/Documentation/cgroups/memory.txt)
   
-  The memory subsystem can be used to limit user memory available to a thread,
-  as well as the total consumption of kernel memory. By monitoring for abrupt 
-  increase in RSS size and looking for memory patterns, it may be possible to 
-  detect heap spray attacks in browsers.
+  Can be used to limit and monitor user and kernel memory usage.
+
+  Probably useful for detecting abrupt increases of memory usage which may be
+  the result of heap spraying attacks.
 
   > RSS pages are accounted at page\_fault unless they've already been accounted
   for earlier.
 
   Does it protect against VM space exhaustion via **MEM_NORESERVE**?
 
+
+  * [net\_cls](http://lxr.free-electrons.com/source/Documentation/cgroups/net_cls.txt)
+
+  Allows for classifying network traffic coming from specific control groups.
+  Classified traffic can be handled by **tc** and **iptables**.
+
+  Unfortunatelly, **iptables** is
+  [buggy](https://lists.linuxcontainers.org/pipermail/lxc-users/2014-June/007142.html),
+  renderring the whole **net_cls** subsystem useless.
+
+
   * [freezer](https://www.kernel.org/doc/Documentation/cgroups/freezer-subsystem.txt)
 
-  The various **cgroup** subsystems discussed above constitute a powerful tool
-  for isolating resource usage and detecting certain types of anomalies in
-  running processes. Multiple routes of action may be taken when a resource 
-  violation is detected. The most straightforward action is to kill the
-  offending process. A better idea involves a monitoring application that sends
-  a **SIGSTOP** and saves a snapshot of the process causing the violation for
-  later analysis. The **freezer** subsystem can achieve exactly that without 
-  using signals thus avoiding certain problems associated with them.
+  Allows for pausing the tasks of a control group. May be useful for monitoring
+  daemons which can use this subsystem to take snapshots of tasks that violate
+  resource limits.
+
 
 ## 1.3 Apple MacOS X
 
