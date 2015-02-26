@@ -21,32 +21,33 @@ This section contains notes on various Linux kernel features used by
 
   * [memory](http://lxr.free-electrons.com/source/Documentation/cgroups/memory.txt)
   
-  Can be used to limit and monitor user and kernel memory usage.
+    Can be used to limit and monitor user and kernel memory usage.
 
-  Probably useful for detecting abrupt increases of memory usage which may be
-  the result of heap spraying attacks.
+    Probably useful for detecting abrupt increases of memory usage which may be
+    the result of heap spraying attacks.
 
-  > RSS pages are accounted at page\_fault unless they've already been accounted
-  for earlier.
+    > RSS pages are accounted at page\_fault unless they've already been accounted
+    for earlier.
 
-  Does it protect against VM space exhaustion via **MEM_NORESERVE**?
+    Does it protect against VM space exhaustion via **MEM_NORESERVE**?
 
 
   * [net\_cls](http://lxr.free-electrons.com/source/Documentation/cgroups/net_cls.txt)
 
-  Allows for classifying network traffic coming from specific control groups.
-  Classified traffic can be handled by **tc** and **iptables**.
+    Allows for classifying network traffic coming from specific control groups.
+    Classified traffic can be handled by **tc** and **iptables**.
 
-  Unfortunatelly, **iptables** is
-  [buggy](https://lists.linuxcontainers.org/pipermail/lxc-users/2014-June/007142.html),
-  renderring the whole **net_cls** subsystem useless.
-
+    To solve [this problem](https://lists.linuxcontainers.org/pipermail/lxc-users/2014-June/007142.html):
+      * Install a [recent kernel](https://www.kernel.org/pub/linux/kernel/v3.x/linux-3.18.7.tar.xz)
+      * Add support for **CONFIG_NETFILTER_XT_MATCH_CGROUP**
+      * Install a [recent snapshot](http://ftp.netfilter.org/pub/iptables/snapshot/iptables-20150226.tar.bz2) 
+        of **iptables**
 
   * [freezer](https://www.kernel.org/doc/Documentation/cgroups/freezer-subsystem.txt)
 
-  Allows for pausing the tasks of a control group. May be useful for monitoring
-  daemons which can use this subsystem to take snapshots of tasks that violate
-  resource limits.
+    Allows for pausing the tasks of a control group. May be useful for monitoring
+    daemons which can use this subsystem to take snapshots of tasks that violate
+    resource limits.
 
 
 ## 1.3 Apple MacOS X
