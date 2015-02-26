@@ -36,7 +36,8 @@ This section contains notes on various Linux kernel features used by
     Does it protect against VM space exhaustion via **MEM_NORESERVE**?
 
 
-  * [net\_cls](http://lxr.free-electrons.com/source/Documentation/cgroups/net_cls.txt)
+  * [net\_cls](http://lxr.free-electrons.com/source/Documentation/cgroups/net_cls.txt) & 
+    [net\_prio](http://lxr.free-electrons.com/source/Documentation/cgroups/net_prio.txt)
 
     Allows for classifying network traffic coming from specific control groups.
     Classified traffic can be handled by **tc** and **iptables**.
