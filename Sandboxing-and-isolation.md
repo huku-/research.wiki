@@ -19,6 +19,10 @@ This section contains notes on various Linux kernel features used by
 
 ### 1.2.1 Control groups
 
+  Use **cgroup.procs** to have all threads of an application transfered in the target control group.
+  Otherwise, use **tasks** (see [this](https://www.kernel.org/doc/Documentation/cgroups/cgroups.txt) 
+  for more information).
+
   * [memory](http://lxr.free-electrons.com/source/Documentation/cgroups/memory.txt)
   
     Can be used to limit and monitor user and kernel memory usage.
