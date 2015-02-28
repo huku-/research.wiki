@@ -1,3 +1,6 @@
+My notes on **software** sandboxing and isolation mechanisms. For information on
+hardware features, have a look at [[Intel CPU security features]] and [[ARM CPU security features]].
+
 # 1. Unixoids
 
 
