@@ -57,4 +57,6 @@ This section contains notes on various Linux kernel features used by
 
 ## 1.3 Apple MacOS X
 
+## 1.4 FreeBSD
+
 # 2. Microsoft Windows
