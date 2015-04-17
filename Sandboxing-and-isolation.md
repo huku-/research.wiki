@@ -28,7 +28,9 @@ This section contains notes on various Linux kernel features used by
 
   * [memory](http://lxr.free-electrons.com/source/Documentation/cgroups/memory.txt)
   
-    Can be used to limit and monitor user and kernel memory usage.
+    Can be used to limit and monitor user and kernel memory usage. Protects against a bunch of
+    attacks involving physical memory exhaustion that may result in local root exploits (I've
+    actually seen that in a friend's exploit).
 
     Probably useful for detecting abrupt increases of memory usage which may be
     the result of heap spraying attacks.
