@@ -65,3 +65,8 @@ This section contains notes on various Linux kernel features used by
 ## 1.4 FreeBSD
 
 # 2. Microsoft Windows
+
+# 3. Literature
+
+  * [Chromium sandbox design principles](https://www.chromium.org/developers/design-documents/sandbox)
+  * [Sandboxing](http://www.kernelthread.com/publications/security/sandboxing.html) at kernelthread.com
