@@ -1,6 +1,7 @@
 My notes on **software** sandboxing and isolation mechanisms. For information on
 hardware features, have a look at [[Intel CPU security features]] and [[ARM CPU security features]].
 
+
 # 1. Unixoids
 
 
@@ -68,5 +69,8 @@ This section contains notes on various Linux kernel features used by
 
 # 3. Literature
 
-  * [Chromium sandbox design principles](https://www.chromium.org/developers/design-documents/sandbox)
-  * [Sandboxing](http://www.kernelthread.com/publications/security/sandboxing.html) at kernelthread.com
+  * Browsers
+    * [Chromium sandbox design principles](https://www.chromium.org/developers/design-documents/sandbox)
+    * [Security/Sandbox](https://wiki.mozilla.org/Security/Sandbox) at MozillaWiki
+  * Other
+    * [Sandboxing](http://www.kernelthread.com/publications/security/sandboxing.html) at kernelthread.com
