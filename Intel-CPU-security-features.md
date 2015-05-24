@@ -77,3 +77,15 @@ referred to as an enclave. An enclave is a protected area in the application’s
 address space (see Figure 1-1), which provides confidentiality and integrity
 even in the presence of privileged malware. Accesses to the enclave memory area
 from any software not resident in the enclave are prevented.
+
+
+### Protection keys ([PDF](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html))
+
+Quoting Volume 3A, 4-31, Paragraph 4.6.2:
+
+> The protection-key feature provides an additional mechanism by which IA-32e
+paging controls access to user-mode addresses. When **CR4.PKE = 1**, every linear
+address is associated with the 4-bit protection key located in bits 62:59 of the 
+paging-structure entry that mapped the page containing the linear address. The 
+**PKRU** register determines, for each protection key, whether user-mode addresses 
+with that protection key may be read or written.
