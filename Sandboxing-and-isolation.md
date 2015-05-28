@@ -11,7 +11,7 @@ Layer|Technology
 Application|Userland CPU emulators, ptrace() based emulation, browser sandboxes etc.
 OS|cgroups, namespaces, jails, chroot(), jobs, etc.
 ISA|VT-x, AMD-V, SGX etc.
-Hardware|I'm not aware of any implementations
+Hardware|TPM, TrustZone
 
 # 2. Unixoids
 
