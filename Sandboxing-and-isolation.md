@@ -2,26 +2,37 @@ My notes on **software** sandboxing and isolation mechanisms. For information on
 hardware features, have a look at [[Intel CPU security features]] and [[ARM CPU security features]].
 
 
-# 1. Unixoids
+# 1. General notes
+
+Isolation mechanisms may be present in several layers of a computer system:
+
+Layer|Technology
+-----|----------
+Application|Userland CPU emulators, ptrace() based emulation, browser sandboxes etc.
+OS|cgroups, namespaces, jails, chroot(), jobs, etc.
+ISA|VT-x, AMD-V, SGX etc.
+Hardware|I'm not aware of any implementations
+
+# 2. Unixoids
 
 
-## 1.1 Common techniques
+## 2.1 Common techniques
 
 
-### 1.1.1 Resource limits
+### 2.1.1 Resource limits
 
 Make sure the product of **RLIMIT_NPROC * RLIMIT_NOFILE** is quite low, so that
 a user cannot conduct file descriptor exhaustion attacks (yes, they can lead to
 elevation of privilege).
 
 
-## 1.2 Linux specific mechanisms
+## 2.2 Linux specific mechanisms
 
 This section contains notes on various Linux kernel features used by
 [LXC](https://linuxcontainers.org/).
 
 
-### 1.2.1 Control groups
+### 2.2.1 Control groups
 
   Use **cgroup.procs** to have all threads of an application transfered in the target control group.
   Otherwise, use **tasks** (see [this](https://www.kernel.org/doc/Documentation/cgroups/cgroups.txt) 
@@ -61,13 +72,13 @@ This section contains notes on various Linux kernel features used by
     resource limits.
 
 
-## 1.3 Apple MacOS X
+## 2.3 Apple MacOS X
 
-## 1.4 FreeBSD
+## 2.4 FreeBSD
 
-# 2. Microsoft Windows
+# 3. Microsoft Windows
 
-# 3. Literature
+# 4. Literature
 
   * Browsers
     * [Chromium sandbox design principles](https://www.chromium.org/developers/design-documents/sandbox)
