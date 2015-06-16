@@ -13,7 +13,7 @@ with read-only access rights; if **CR0.WP = 1**, they are not (User-mode write
 accesses are never allowed to linear addresses with read-only access rights,
 regardless of the value of CR0.WP).
 
-Other references:
+References:
 
   * [WP: Safe or Not?](http://vulnfactory.org/blog/2011/08/12/wp-safe-or-not/)
 
@@ -77,6 +77,10 @@ referred to as an enclave. An enclave is a protected area in the application’s
 address space (see Figure 1-1), which provides confidentiality and integrity
 even in the presence of privileged malware. Accesses to the enclave memory area
 from any software not resident in the enclave are prevented.
+
+References:
+
+  * [Intel Software Guard Extensions (SGX): A Researcher’s Primer](https://www.nccgroup.trust/uk/about-us/newsroom-and-events/blogs/2015/january/intel-software-guard-extensions-sgx-a-researchers-primer/)
 
 
 ### Protection keys ([PDF](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html))
