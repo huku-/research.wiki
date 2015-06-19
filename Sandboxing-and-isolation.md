@@ -78,6 +78,12 @@ This section contains notes on various Linux kernel features used by
 
 # 3. Microsoft Windows
 
+### 3.1 Multiple heaps
+
+### 3.2 Job objects
+
+### 3.3 Integrity levels
+
 # 4. Literature
 
   * Browsers
