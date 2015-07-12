@@ -80,6 +80,12 @@ This section contains notes on various Linux kernel features used by
 
 ### 3.1 Multiple heaps
 
+According to [this](https://msdn.microsoft.com/en-us/library/ms810603.aspx) article:
+
+> The dynamic heap provides serialization to avoid conflict among multiple threads accessing the same heap.
+
+However multiple heaps can be used for isolation purposes too; check [this](https://labs.mwrinfosecurity.com/blog/2014/06/20/isolated-heap-friends---object-allocation-hardening-in-web-browsers/) for example.
+
 ### 3.2 Job objects
 
 ### 3.3 Integrity levels
