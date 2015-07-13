@@ -90,6 +90,8 @@ However multiple heaps can be used for isolation purposes too; check [this](http
 
 ### 3.3 Integrity levels
 
+### 3.4 Protected processes (heavy & light)
+
 # 4. Literature
 
   * Browsers
