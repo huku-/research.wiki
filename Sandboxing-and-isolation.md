@@ -90,7 +90,11 @@ However multiple heaps can be used for isolation purposes too; check [this](http
 
 ### 3.3 Integrity levels
 
+No write-up a-la [Biba](https://en.wikipedia.org/wiki/Biba_Model)?
+
 ### 3.4 Protected processes (heavy & light)
+
+No write-down a-la [Bell–LaPadula](https://en.wikipedia.org/wiki/Bell%E2%80%93LaPadula_model)?
 
 # 4. Literature
 
