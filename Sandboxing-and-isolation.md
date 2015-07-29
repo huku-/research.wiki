@@ -84,7 +84,9 @@ According to [this](https://msdn.microsoft.com/en-us/library/ms810603.aspx) arti
 
 > The dynamic heap provides serialization to avoid conflict among multiple threads accessing the same heap.
 
-However multiple heaps can be used for isolation purposes too; check [this](https://labs.mwrinfosecurity.com/blog/2014/06/20/isolated-heap-friends---object-allocation-hardening-in-web-browsers/) for example.
+However multiple heaps can be used for isolation purposes too: 
+  * [Isolated Heap & Friends - Object Allocation Hardening in Web Browsers](https://labs.mwrinfosecurity.com/blog/2014/06/20/isolated-heap-friends---object-allocation-hardening-in-web-browsers/)
+  * [Significant Flash exploit mitigations are live in v18.0.0.209](http://googleprojectzero.blogspot.gr/2015/07/significant-flash-exploit-mitigations_16.html)
 
 ### 3.2 Job objects
 
