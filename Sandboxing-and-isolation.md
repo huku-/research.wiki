@@ -21,9 +21,18 @@ Hardware|TPM, TrustZone
 
 ### 2.1.1 Resource limits
 
-Make sure the product of **RLIMIT_NPROC * RLIMIT_NOFILE** is quite low, so that
-a user cannot conduct file descriptor exhaustion attacks (yes, they can lead to
-elevation of privilege).
+Make sure the product of **RLIMIT_NPROC** times **RLIMIT_NOFILE** is lower than the system's maximum
+allowed number of file descriptors, so that a user cannot conduct file descriptor exhaustion
+attacks (yes, they can lead to elevation of privilege).
+
+For example, on Linux check **/proc/sys/fs/file-max** and **/proc/sys/net/ipv4/ip_local_port_range** and
+correlate with **ulimit -a** output.
+
+### 2.1.2 Mount options
+
+Although not intended for isolation purposes, some **mount** options like **ro** and **noexec**
+are usually used to restrict **chroot** and other forms of jails. Keep in mind that, unlike
+Linux, OpenBSD does allow loading shared libraries from **noexec** partitions.
 
 
 ## 2.2 Linux specific mechanisms
@@ -105,3 +114,8 @@ No write-down a-la [Bell–LaPadula](https://en.wikipedia.org/wiki/Bell%E2%80%93
     * [Security/Sandbox](https://wiki.mozilla.org/Security/Sandbox) at MozillaWiki
   * Other
     * [Sandboxing](http://www.kernelthread.com/publications/security/sandboxing.html) at kernelthread.com
+
+# 5. Thanks
+
+Thanks fly to [argp](https://github.com/argp), [fotisl](https://github.com/fotisl)
+and [dcbz](https://github.com/dcbz) for their ideas and contributions.
