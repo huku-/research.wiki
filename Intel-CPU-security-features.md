@@ -13,7 +13,7 @@ with read-only access rights; if **CR0.WP = 1**, they are not (User-mode write
 accesses are never allowed to linear addresses with read-only access rights,
 regardless of the value of CR0.WP).
 
-References:
+Interesting links:
 
   * [WP: Safe or Not?](http://vulnfactory.org/blog/2011/08/12/wp-safe-or-not/)
 
