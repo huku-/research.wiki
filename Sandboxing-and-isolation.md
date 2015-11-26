@@ -34,6 +34,10 @@ Although not intended for isolation purposes, some **mount** options like **ro**
 are usually used to restrict **chroot** and other forms of jails. Keep in mind that, unlike
 Linux, OpenBSD does allow loading shared libraries from **noexec** partitions.
 
+### 2.1.3 Chroot jails
+
+TODO
+
 
 ## 2.2 Linux specific mechanisms
 
@@ -79,6 +83,10 @@ This section contains notes on various Linux kernel features used by
     Allows for pausing the tasks of a control group. May be useful for monitoring
     daemons which can use this subsystem to take snapshots of tasks that violate
     resource limits.
+
+### 2.2.2 seccomp
+
+TODO
 
 
 ## 2.3 Apple MacOS X
