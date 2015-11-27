@@ -86,7 +86,9 @@ This section contains notes on various Linux kernel features used by
 
 ### 2.2.2 seccomp
 
-TODO
+Secure Computing Mode (a.k.a. seccomp) can be configured either via **prctl()** or via the **seccomp()** system call.
+
+Code samples can be found in the kernel source tree [here](http://lxr.free-electrons.com/source/tools/testing/selftests/seccomp/) and [here](http://lxr.free-electrons.com/source/samples/seccomp/).
 
 
 ## 2.3 Apple MacOS X
