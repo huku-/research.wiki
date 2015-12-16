@@ -117,6 +117,15 @@ No write-up a-la [Biba](https://en.wikipedia.org/wiki/Biba_Model)?
 
 No write-down a-la [Bell–LaPadula](https://en.wikipedia.org/wiki/Bell%E2%80%93LaPadula_model)?
 
+### 3.5 Window stations
+
+See [this](http://mscerts.wmlcloud.com/windows/Windows%20Sysinternals%20%20%20Windows%20Core%20Concepts%20-%20Sessions,%20Window%20Stations,%20Desktops,%20and%20Window%20Messages.aspx).
+
+### 3.6 Desktops
+
+See [this](http://mscerts.wmlcloud.com/windows/Windows%20Sysinternals%20%20%20Windows%20Core%20Concepts%20-%20Sessions,%20Window%20Stations,%20Desktops,%20and%20Window%20Messages.aspx).
+
+
 # 4. Literature
 
   * Browsers
