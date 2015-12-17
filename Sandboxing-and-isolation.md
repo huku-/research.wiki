@@ -128,9 +128,14 @@ See [this](http://mscerts.wmlcloud.com/windows/Windows%20Sysinternals%20%20%20Wi
 
 # 4. Literature
 
-  * Browsers
-    * [Chromium sandbox design principles](https://www.chromium.org/developers/design-documents/sandbox)
-    * [Security/Sandbox](https://wiki.mozilla.org/Security/Sandbox) at MozillaWiki
+  * Application specific sandboxes
+    * Browsers
+      * [Chromium sandbox design principles](https://www.chromium.org/developers/design-documents/sandbox)
+      * [Security/Sandbox](https://wiki.mozilla.org/Security/Sandbox) at MozillaWiki
+    * Microsoft Office
+      * [Understanding the Microsoft Office 2013 Protected View Sandbox](https://labs.mwrinfosecurity.com/system/assets/1015/original/Understanding_The_Microsoft_Office_2013_Protected_View_Sandbox.pdf)
+  * Implementations
+    * F-Secure's [see](https://github.com/F-Secure/see)
   * Other
     * [Sandboxing](http://www.kernelthread.com/publications/security/sandboxing.html) at kernelthread.com
 
