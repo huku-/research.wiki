@@ -90,6 +90,89 @@ Secure Computing Mode (a.k.a. seccomp) can be configured either via **prctl()** 
 
 Code samples can be found in the kernel source tree [here](http://lxr.free-electrons.com/source/tools/testing/selftests/seccomp/) and [here](http://lxr.free-electrons.com/source/samples/seccomp/).
 
+A minimal sample that blocks **getpid()** is shown below:
+
+```c
+/* seccomp_example.c
+ * huku <huku@grhack.net>
+ */
+#include <stdio.h>
+#include <stdlib.h>
+#include <stddef.h>
+#include <string.h>
+#include <signal.h>
+#include <sys/types.h>
+#include <sys/prctl.h>
+#include <sys/syscall.h>
+#include <unistd.h>
+
+#include <linux/filter.h>
+#include <linux/seccomp.h>
+
+
+void handle_bad_syscall(int signum, siginfo_t *si, void *ctx)
+{
+    printf("Syscall %d (called at %p) denied!\n",
+        si->si_syscall, si->si_call_addr);
+}
+
+int block_getpid(void)
+{
+    int ret = -1;
+
+    struct sock_filter filter[] =
+    {
+        BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(struct seccomp_data, nr)),
+        BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_getpid, 0, 1),
+        BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_TRAP),
+        BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),
+    };
+
+    struct sock_fprog fprog =
+    {
+        sizeof(filter) / sizeof(filter[0]), &filter[0]
+    };
+
+    if(prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, &fprog) != 0)
+    {
+        perror("filter: prctl");
+        goto _err;
+    }
+
+    ret = 0;
+
+_err:
+    return ret;
+}
+
+int main(int argc, char *argv[])
+{
+    int ret = EXIT_FAILURE;
+
+    struct sigaction act;
+
+    memset(&act, 0, sizeof(act));
+    act.sa_sigaction = handle_bad_syscall;
+    act.sa_flags = SA_SIGINFO;
+
+    sigaction(SIGSYS, &act, NULL);
+
+    /* We need to set `PR_SET_NO_NEW_PRIVS' before using seccomp. */
+    if(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) != 0)
+    {
+        perror("prctl");
+        goto _err;
+    }
+
+    block_getpid();
+
+    /* Denied! */
+    getpid();
+
+_err:
+    return ret;
+}
+```
 
 ## 2.3 Apple MacOS X
 
