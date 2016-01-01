@@ -32,11 +32,168 @@ correlate with **ulimit -a** output.
 
 Although not intended for isolation purposes, some **mount** options like **ro** and **noexec**
 are usually used to restrict **chroot** and other forms of jails. Keep in mind that, unlike
-Linux, OpenBSD does allow loading shared libraries from **noexec** partitions.
+Linux, OpenBSD **does** allow loading shared libraries from **noexec** partitions.
+
+On most systems, only certain directories holding system binaries (e.g. **/bin**, **/usr/bin** and so on) and shell scripts (e.g. **/etc/rc.d**, **/etc/init.d**) need to be
+executable. It would be ideal to be able to create separate partitions for these special directories and
+install the rest of the system in **noexec** partitions. However, having a separate partition for **/bin**, for example, makes a system unbootable, unless **initrd** is used, and even then it introduces certain complications.
+
+The following is an experimental shell script for Linux systems, which allows for achieving this result by (ab)using certain **mount** features. It can be used as a boot script on a Debian installation or as a standalone utility.
+
+```sh
+#!/bin/bash
+#
+# Mounts the whole filesystem as "noexec" apart from a set of directories that
+# are expected to hold executable files (like "/bin", "/usr/bin" and so on).
+# The underlying partitioning scheme and any existing mounts are not affected.
+#
+# Should be used along with either the Linux support for BSD secure levels [1],
+# or grsecurity's "romount_protect" and "audit_mount" [2].
+#
+# [1] https://lwn.net/Articles/566169/
+# [2] http://en.wikibooks.org/wiki/Grsecurity/Appendix/ \
+#         Grsecurity_and_PaX_Configuration_Options
+#
+# To install, run the following commands as root:
+#
+#     install -g root -o root -m 0755 -T noexec /etc/init.d/noexec
+#     update-rc.d noexec defaults
+#
+# huku <huku@grhack.net>
+
+### BEGIN INIT INFO
+# Provides:          noexec
+# Required-Start:    $local_fs
+# Required-Stop:     umountfs
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# X-Stop-After:      networking
+# X-Start-Before:    $all
+# X-Interactive:     true
+### END INIT INFO
+
+
+. /lib/lsb/init-functions
+
+
+# Return a list of all paths in a system that should be executable.
+make_exec_paths()
+{
+    local prefix
+
+    exec_paths=
+    for prefix in "" "/usr" "/usr/local"; do
+        exec_paths="$exec_paths $prefix/bin $prefix/sbin $prefix/libexec"
+        exec_paths="$exec_paths $prefix/lib $prefix/lib64"
+    done
+
+    # "/etc/" should be executable; `init' will call several shell scripts in
+    # "/etc/init.d", "/etc/rc.d" etc.
+    exec_paths="$exec_paths /etc"
+}
+
+
+# Unfortunately, `mountpoint(1)' won't work for bind mounts. We have to check
+# by hand; see `is_mounted()' below for more information.
+mountpoints=$(cat /etc/mtab | cut -d " " -f 2)
+
+is_mounted()
+{
+    local r=1
+    local path=$1
+
+    local mountpoint
+    for mountpoint in $mountpoints; do
+        if [ "$mountpoint" = "$path" ]; then
+            r=0
+            break
+        fi
+    done
+
+    return $r
+}
+
+
+mount_all()
+{
+    make_exec_paths
+
+    local exec_path
+    for exec_path in $exec_paths; do
+        # If not mounted, bind it, make it executable and mark it as private.
+        if ! is_mounted $exec_path; then
+            mount --bind $exec_path $exec_path
+            mount -o remount,exec $exec_path
+            mount --make-private $exec_path
+        fi
+    done
+
+    # Mark the root filesystem as private and make it non executable. This way
+    # sub-mounts are not affected.
+    mount --make-private /
+    mount -o remount,noexec /
+}
+
+umount_all()
+{
+    make_exec_paths
+
+    # If remouting of the root filesystem fails, defer for later.
+    if ! mount -o remount,exec / &>/dev/null; then
+        mount -l -o remount,exec /
+    fi
+
+    local exec_path
+    for exec_path in $exec_paths; do
+        # Check if path is a mountpoint; if not, do nothing.
+        if is_mounted $exec_path; then
+            # If unmounting fails, defer for later.
+            if ! umount $exec_path &>/dev/null; then
+                umount -l $exec_path
+            fi
+        fi
+    done
+}
+
+
+main()
+{
+    case "$1" in
+        start)
+            log_action_begin_msg "Setting up no-exec restrictions"
+            mount_all
+            log_action_end_msg 0
+            ;;
+        stop)
+            log_action_begin_msg "Removing no-exec restrictions"
+            umount_all
+            log_action_end_msg 0
+            ;;
+        restart)
+            log_action_begin_msg "Resetting no-exec restrictions"
+            mount_all
+            umount_all
+            log_action_end_msg 0
+            ;;
+        reload|force-reload)
+            ;;
+        *)
+            echo "Usage: $0 {start|stop|restart|reload|force-reload}" >&2
+            ;;
+    esac
+}
+
+
+main $@
+
+# EOF
+```
 
 ### 2.1.3 Chroot jails
 
-TODO
+Probably one of the [oldest](https://en.wikipedia.org/wiki/Chroot#History) isolation mechanisms.
+
+Is [deboostrap](https://wiki.debian.org/Debootstrap) a good choice for building jails?
 
 
 ## 2.2 Linux specific mechanisms
