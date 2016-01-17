@@ -81,7 +81,7 @@ from any software not resident in the enclave are prevented.
 Interesting links:
 
   * [Intel Software Guard Extensions (SGX): A Researcher’s Primer](https://www.nccgroup.trust/uk/about-us/newsroom-and-events/blogs/2015/january/intel-software-guard-extensions-sgx-a-researchers-primer/)
-
+  * [CreateEnclave](https://msdn.microsoft.com/en-us/library/windows/desktop/mt592866(v=vs.85).aspx) function at MSDN
 
 ### Protection keys ([PDF](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html))
 
@@ -128,4 +128,3 @@ mprotect() that optionally skipped TLB invalidation could address many of the
 performance issues, especially if huge pages were used. Alan Cox responded,
 though, that there is real-world demand for the ability to change protection on
 gigabytes of memory at a time, and that mprotect() is simply too slow.
-
