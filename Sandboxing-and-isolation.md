@@ -241,7 +241,7 @@ This section contains notes on various Linux kernel features used by
     daemons which can use this subsystem to take snapshots of tasks that violate
     resource limits.
 
-### 2.2.2 seccomp
+### 2.2.2 Secure Computing Mode (a.k.a. seccomp)
 
 Secure Computing Mode (a.k.a. seccomp) can be configured either via **prctl()** or via the **seccomp()** system call.
 
@@ -330,6 +330,10 @@ _err:
     return ret;
 }
 ```
+
+### 2.2.3 Per-process securebits
+
+See https://lwn.net/Articles/280279/
 
 ## 2.3 Apple MacOS X
 
