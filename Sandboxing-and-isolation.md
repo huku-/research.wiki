@@ -199,7 +199,8 @@ Is [deboostrap](https://wiki.debian.org/Debootstrap) a good choice for building 
 ## 2.2 Linux specific mechanisms
 
 This section contains notes on various Linux kernel features used by
-[LXC](https://linuxcontainers.org/).
+[LXC](https://linuxcontainers.org/). A brief introduction by Stephane Graber
+can be found [here](https://www.stgraber.org/2014/01/01/lxc-1-0-security-features/).
 
 
 ### 2.2.1 Control groups
