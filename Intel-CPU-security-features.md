@@ -69,6 +69,10 @@ pointers, and allow software to check memory references against the bounds
 associated with the pointer to prevent out of bound memory access (thus
 preventing buffer overflow).
 
+Interesting links:
+
+  * [Intel MPX support in the GCC compiler](https://gcc.gnu.org/wiki/Intel%20MPX%20support%20in%20the%20GCC%20compiler)
+
 
 ### SGX (Software Guard Extensions) ([PDF](https://software.intel.com/sites/default/files/329298-001.pdf))
 
