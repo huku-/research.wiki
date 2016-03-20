@@ -6,3 +6,4 @@
   * No documentation?
   * VEX [source code](https://github.com/svn2github/valgrind-vex)
   * [PyVEX](https://github.com/angr/pyvex)
+* [Vine](http://bitblaze.cs.berkeley.edu/release/vine-1.0/howto.html#htoc19)
