@@ -336,9 +336,18 @@ _err:
 
 See https://lwn.net/Articles/280279/
 
+### 2.2.4 POSIX capabilities
+
+
 ## 2.3 Apple MacOS X
 
+
 ## 2.4 FreeBSD
+
+### 2.4.1 FreeBSD jails
+
+### 2.4.2 Capsicum
+
 
 # 3. Microsoft Windows
 
