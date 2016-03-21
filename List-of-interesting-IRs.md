@@ -10,4 +10,6 @@
 * ERESI's LIR
   * Julio Auto's [undergraduate project on LIR](http://www.cin.ufpe.br/~tg/2007-1/jam.pdf)
   * Binary to LIR [source code](http://www.eresi-project.org/browser/trunk/evarista/bin2lir.esh)
-* BinNavi [REIL](http://www.zynamics.com/binnavi/manual/html/reil_language.htm)
+* BinNavi's [REIL](http://www.zynamics.com/binnavi/manual/html/reil_language.htm)
+* BAP's BIL
+  * Chapter 3 in [BAP Handbook](http://www.utdallas.edu/~kXh060100/cs6301fa15/bap.pdf)
