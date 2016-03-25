@@ -72,6 +72,7 @@ preventing buffer overflow).
 Interesting links:
 
   * [Intel MPX support in the GCC compiler](https://gcc.gnu.org/wiki/Intel%20MPX%20support%20in%20the%20GCC%20compiler)
+  * [Intel Memory Protection Extensions (Intel MPX) for Linux](https://01.org/blogs/2016/intel-mpx-linux)
   * [intel_mpx.txt](https://www.kernel.org/doc/Documentation/x86/intel_mpx.txt) in Linux Kernel documentation
 
 ### SGX (Software Guard Extensions) ([PDF](https://software.intel.com/sites/default/files/329298-001.pdf))
