@@ -133,3 +133,6 @@ mprotect() that optionally skipped TLB invalidation could address many of the
 performance issues, especially if huge pages were used. Alan Cox responded,
 though, that there is real-world demand for the ability to change protection on
 gigabytes of memory at a time, and that mprotect() is simply too slow.
+
+### CET (Control-flow Enforcement Technology) ([PDF](https://software.intel.com/sites/default/files/managed/4d/2a/control-flow-enforcement-technology-preview.pdf))
+
