@@ -136,3 +136,9 @@ gigabytes of memory at a time, and that mprotect() is simply too slow.
 
 ### CET (Control-flow Enforcement Technology) ([PDF](https://software.intel.com/sites/default/files/managed/4d/2a/control-flow-enforcement-technology-preview.pdf))
 
+> Control-flow Enforcement Technology (CET) provides the following capabilities
+to defend against ROP/JOP style control-flow subversion attacks:
+>  * Shadow Stack – return address protection to defend against Return Oriented 
+Programming,
+>  * Indirect branch tracking – free branch protection to defend against Jump/Call
+Oriented Programming. 
