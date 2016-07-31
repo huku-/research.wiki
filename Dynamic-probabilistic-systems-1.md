@@ -1,1 +1,1 @@
-# Notes on Dynamic probabilistic systems - Volume I
+# Notes on *Dynamic probabilistic systems - Volume I*
