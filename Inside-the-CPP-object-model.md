@@ -8,7 +8,7 @@ I know there's a ton of useful information in this book, however, if you think
 an important point is missing from the following bullets, please let me know.
 
 
-## Chapter 1
+## Chapter 1 - *Object lessons*
 
   * Page 17
 
@@ -44,7 +44,8 @@ an important point is missing from the following bullets, please let me know.
        Results in faster (function invocations resolved at compile time) and more
        compact (no virtual mechanism overhead) design.
 
-## Chapter 2
+
+## Chapter 2 - *The semantics of Constructors*
 
   * Page 33
 
@@ -128,4 +129,77 @@ an important point is missing from the following bullets, please let me know.
     > 2. When initializing a const member
     >
     > 3. When invoking a base or member class constructor with a set of arguments
+
+
+## Chapter 3 - *The semantics of Data*
+
+  * Page 69
+
+    **sizeof(X)** yields 1 so that different objects of class **X** can be
+    allocated at unique addresses in memory.
+
+  * Page 76, 82
+
+    > The Standard requires within an access section (the private, public, or
+    > protected section of a class declaration) only that the members be set
+    > down such that "later members have higher addresses within a class object"
+    > (Section 9.2 of the Standard)
+
+    **However notice that members are not required to be set down contiguously
+    as padding may intervene between them.**
+
+    > The actual ordering of the derived and base class parts is left unspecified
+    > by the Standard. [...] In practice, the base class members always appear
+    > first [...]
+
+  * Page 88
+
+    The virtual mechanism affects destructors as well:
+
+    > Augmentation of the destructor to reset the *vptr* to the associated
+    > virtual table of the class. (It is likely to have been set to address the
+    > virtual table of the derived class within the destructor of the derived
+    > class. Remember, the order of destructor calls is in reverse: derived
+    > class and then base class.)
+
+  * Page 106, Section 3.6, interesting discussion on *pointers to data members*.
+    Also interesting is the pointer arithmetic trick at page 81.
+
+  * Pros and cons of placing the virtual function table pointer at the beginning
+    or the end of class are spread in several pages in chapter 3.
+
+    * *vptr* at the beginning of a class:
+
+      * (+) Efficient in supporting some virtual function invocations through
+        points to class members under multiple inheritance (Section 4.4)
+
+      * (-) Loss in C language interoperability
+
+      * (-) Breaks the natural polymorphism of single inheritance in the special
+        case of a base class without virtual functions and a derived class with
+        them
+
+    * *vptr* at the end of a class:
+
+      * (+) Preserves the object layout of the base class C sruct, thus permitting
+        its use within C code
+
+      * (-) Its offset must be made available at run-time
+
+
+## Chapter 4 - *The semantics of Function*
+
+  * Page 121
+
+    > Recall the objects do not support polymorphism (see Section 1.3). [...]
+    > The invocation of a virtual function through a class object should always
+    > be resolved by your compiler as an ordinary nonstatic member function.
+    > [...] An additional benefit of this optimization is that an inline
+    > instance of the virtual function can be expanded, thus providing
+    > significant performance benefit.
+
+  * Page 136
+
+    Interesting figure (Figure 4.2) showing virtual table layout in multiple
+    inheritance.
 
