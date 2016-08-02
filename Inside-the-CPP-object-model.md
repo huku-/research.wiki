@@ -191,7 +191,7 @@ an important point is missing from the following bullets, please let me know.
 
   * Page 121
 
-    > Recall the objects do not support polymorphism (see Section 1.3). [...]
+    > Recall that objects do not support polymorphism (see Section 1.3). [...]
     > The invocation of a virtual function through a class object should always
     > be resolved by your compiler as an ordinary nonstatic member function.
     > [...] An additional benefit of this optimization is that an inline
