@@ -1,8 +1,13 @@
 # Notes on *Inside the C++ object model*
 
 Here is my list of notes on an excellent book written by a talented person,
-Stanley B. Lippman. A great companion for a reverse engineer working on C++
-reversing.
+[Stanley B. Lippman](https://en.wikipedia.org/wiki/Stanley_B._Lippman). A great
+companion for a reverse engineer working on C++ reversing.
+
+Lippman worked with Bjarne Stroustrup on [Cfront](https://en.wikipedia.org/wiki/Cfront)
+while at Bell Labs. This [link](http://www.softwarepreservation.org/projects/c_plus_plus/index.html#cfront)
+contains some interesting resources which might be of great help while studying
+this book.
 
 I know there's a ton of useful information in this book, however, if you think
 an important point is missing from the following bullets, please let me know.
