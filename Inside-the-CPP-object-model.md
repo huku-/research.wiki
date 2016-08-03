@@ -21,7 +21,7 @@ an important point is missing from the following bullets, please let me know.
     > combining C and C++ portions of a class (the conversion operator provides
     > a handy extraction method).
 
-  * Page 18-19,29
+  * Page 18-19, 29
 
     According to the author, the C++ programming model directly supports three
     programming paradigms.
@@ -203,3 +203,74 @@ an important point is missing from the following bullets, please let me know.
     Interesting figure (Figure 4.2) showing virtual table layout in multiple
     inheritance.
 
+
+## Chapter 5 - *The semantics of Construction, Destruction and Copy*
+
+  * Page 160-161
+
+    A pure virtual function **may** be defined and then invoked as long as it is
+    invoked statically. The exception is a pure virtual destructor which **must**
+    be defined.
+
+  * Page 162
+
+    > Not declaring a function **const** means the function cannot be called by
+    > a **const** reference or **const** pointer argument - at least not without
+    > resorting to a casting away of the **const**.
+
+  * Page 172-173
+
+    Interesting bullets regarding constructor augmentations under inheritance.
+
+  * Page 177, 189
+
+    In case of virtual inheritance, constructors are augmented with a boolean
+    variable indicating whether virtual base class constructor(s) should be
+    invoked.
+
+    The same problem manifests itself in the case of assignment operators,
+    however many compilers don't try to fix it. More specifically the standard
+    states:
+
+    > It is unspecified whether subobjects representing virtual base classes are
+    > assigned more than once by the implicitly defined copy assignment operator
+    > (Section 12.8).
+
+    In any case this looks like a performance problem to me.
+
+  * Page 182
+
+    > The general algorithm of constructor execution is as follows:
+    >
+    > 1. Within the derived class constructor, all virtual base class and the
+    >    immediate base class constructors are invoked.
+    >
+    > 2. The done, the object's *vptr*(s) are initialized to address the
+    >    associated virtual table(s).
+    >
+    > 3. The member initialization list, if present, is expanded within the body
+    >    of the constructor. This must be done after the *vptr* is set in the
+    >    case a virtual member function is called.
+    >
+    > 4. The explicit user-supplied code is executed.
+
+  * Page 183
+
+    > There are two conditions under which the *vptr* must be set:
+    >
+    > 1. When a complete object is being constructed. [...]
+    >
+    > 2. When, within the construction of a subobject, a virtual function call
+    >    is made either directly or indirectly.
+
+  * Page 198
+
+    > As with constructors, current thinking on the best implementation strategy
+    > for the destructor is to maintain two destructor instances:
+    >
+    > 1. A complete object instance that always sets the *vptr*(s) and invokes
+    >    the virtual base class destructors.
+    >
+    > 2. A base class subobject instance that never invokes the virtual base
+    >    class destructors and sets the *vptr*(s) only if a virtual function may
+    >    be invoked from within the body of the destructor.
