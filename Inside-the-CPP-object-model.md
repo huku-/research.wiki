@@ -2,15 +2,16 @@
 
 Here is my list of notes on an excellent book written by a talented person,
 [Stanley B. Lippman](https://en.wikipedia.org/wiki/Stanley_B._Lippman). A great
-companion for a reverse engineer working on C++ reversing.
+companion for a reverse engineer working on C++ reversing. An online version can
+be found [here](http://buhoz.net/public/books/lenguajes/c++/tecnicas/Inside.the.C++.Object.Model.Stanley.B.Lippman-.1996.pdf).
 
 Lippman worked with Bjarne Stroustrup on [Cfront](https://en.wikipedia.org/wiki/Cfront)
 while at Bell Labs. This [link](http://www.softwarepreservation.org/projects/c_plus_plus/index.html#cfront)
 contains some interesting resources which might be of great help while studying
 this book.
 
-I know there's a ton of useful information in this book, however, if you think
-an important point is missing from the following bullets, please let me know.
+I know there's a ton of useful information in it, however, if you think an
+important point is missing from the following bullets, please let me know.
 
 
 ## Chapter 1 - *Object lessons*
@@ -167,6 +168,28 @@ an important point is missing from the following bullets, please let me know.
     > class. Remember, the order of destructor calls is in reverse: derived
     > class and then base class.)
 
+  * Page 98
+
+    > MetaWare and other compilers still using cfront's original implementation
+    > model solve the second problem by promoting (by copying) all nested virtual
+    > base class pointers into the derived class objects.
+    >
+    > [...]
+    >
+    > Microsoft's compiler introduced the virtual base class table. Each class
+    > object with one or more virtual base classes has a pointer to the virtual
+    > base class table inserted within it. The actual virtual base class pointers,
+    > of course, are placed within the table.
+    >
+    > [...]
+    >
+    > The second solution, and the one preferred by Bjarne [...], is to place
+    > not the address but the offset of the virtual base class within the virtual
+    > function table. [...] In the recent Sun compiler, the virtual function
+    > table is indexed by both positive and negative indices. The positive
+    > indices, as previously, index into the set of virtual functions; the
+    > negative indices retrieve the virtual base class offsets.
+
   * Page 106, Section 3.6, interesting discussion on *pointers to data members*.
     Also interesting is the pointer arithmetic trick at page 81.
 
@@ -279,3 +302,61 @@ an important point is missing from the following bullets, please let me know.
     > 2. A base class subobject instance that never invokes the virtual base
     >    class destructors and sets the *vptr*(s) only if a virtual function may
     >    be invoked from within the body of the destructor.
+
+
+## Chapter 6 - *Runtime Semantics*
+
+  * Page 205
+
+    ```c
+    int v1 = 1024;
+    int v2;
+    ```
+
+    In C **v2** is a tentative definition, in C++ it's not. Both **v1** and **v2**
+    are allocated in the program's data segment and **v2** is set to an initial
+    value of 0.
+
+  * Page 212
+
+    If you have been doing C++ reversing, you have probably come across the
+    following function for initializing arrays of objects:
+
+    ```c
+    void *vec_new(void *array, size_t elem_size, int elem_count,
+        void (* constructor)(void *), void (* destructor)(void *, char));
+    ```
+
+    According to the author:
+
+    > More recent implementations, including Borland, Microsoft and Sun, provide
+    > two instances - one to handle classes without virtual base classes, one to
+    > handle classes containing virtual base classes, the later usually named
+    > *vec\_vnew()*.
+
+    The corresponding function for deleting arrays of objects is the following:
+
+    ```c
+    void *vec_delete(void *array, size_t elem_size, int elem_count,
+        void (* destructor)(void *, char));
+    ```
+
+  * Page 220
+
+    Regarding **delete[array\_size] p\_array** and **delete[] p\_array**:
+
+    > Concern over the impact of searching for the array dimension on the
+    > performance of the **delete** operator led to the following compromise.
+    > The compiler searches for a dimension size only if the bracket is present.
+    > Otherwise, it assumes a single object is being deleted.
+    >
+    > [...]
+    >
+    > How is this caching of the element count implemented? One obvious way is
+    > to allocate an additional word of memory with each chunk of memory returned
+    > by the *vec\_new()* operator, tucking the element count in that word
+    > (generally, the value tucked away is called a *cookie*). However, Jonathan
+    > and the Sun implementation chose to keep an associative array of pointer
+    > values and the array size. (Sun also tucks away the address of the
+    > destructor - see [CLAM93n].)
+
