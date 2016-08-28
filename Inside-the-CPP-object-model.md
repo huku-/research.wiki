@@ -317,6 +317,16 @@ important point is missing from the following bullets, please let me know.
     are allocated in the program's data segment and **v2** is set to an initial
     value of 0.
 
+  * Page 209
+
+    > There are a number of drawbacks to using statically initialized objects.
+    > [...] these objects cannot be placed within **try** blocks.
+
+    Consequently any exception will terminate the program.
+
+    > Another drawback is the complexity involved in controlling order dependency
+    > of objects that require static initialization across modules.
+
   * Page 212
 
     If you have been doing C++ reversing, you have probably come across the
@@ -359,4 +369,121 @@ important point is missing from the following bullets, please let me know.
     > and the Sun implementation chose to keep an associative array of pointer
     > values and the array size. (Sun also tucks away the address of the
     > destructor - see [CLAM93n].)
+
+
+## Chapter 7 - *On the Cusp of the Object Model*
+
+  * Page 247-250
+
+    > There is a distinction between the program site at which a template is
+    > defined (called in the Standard the *scope of the template definition*)
+    > and the program site at which a template is actually instantiated (called
+    > the *scope of the template instantiation*).
+
+    ```cpp
+    // Scope of the template definition.
+    extern double foo(double);
+
+    template<class type> class ScopeRules
+    {
+        public:
+            void invariant()
+            {
+                _member = foo(_val);
+            }
+
+            type type_dependent()
+            {
+                return foo(_member);
+            }
+
+        private:
+            int _val;
+            type _member;
+    }
+
+    // Scope of the template instantiation.
+    extern int foo(int);
+
+    ScopeRules<int> sr;
+    ```
+
+    Notice that there are two invocations of **foo()** in this template.
+
+    > The program site of the resolution of a nonmember name within a template
+    > is determined by whether the use of the name is dependent on the parameter
+    > types used to instantiate the template. If the use is not dependent, then
+    > the scope of the template declaration determines the resolution of the
+    > name. If the use is dependent, then the scope of the template instantiation
+    > determines the resolution of the name.
+
+    The first call to **foo()** is not type dependent and so **foo(double)**
+    is used. The second is type dependent and, consequently, **foo(int)** is
+    used.
+
+  * Page 259 (1)
+
+    > The recommended idiom for handling these sorts of resource management is
+    > to encapsulate the resource acquisition within a class object, the
+    > destructor of which frees the resource.
+
+    ```cpp
+    void mumble(void *arena)
+    {
+        auto_ptr<Point> ph(new Point);
+        SMLock sm(arena);
+
+        // No problem now if an exception is thrown here.
+        // [...]
+
+        // No need to explicitly unlock and delete. Local destructors invoked
+        // here:
+        //
+        // sm.SMLock::~SMLock();
+        // ph.auto_ptr<Point<::~auto_ptr<Point<();
+    }
+    ```
+
+  * Page 259 (2)
+
+    > EH support complicates the constructors of classes with member class and
+    > base class subobjects with constructors. A class that is partially
+    > constructed must apply the destructors for only these subobjects and/or
+    > member objects that have been constructed. [...] Providing for all these
+    > contingencies is the compiler's responsibility.
+
+    Windows reverse engineers may have noticed how the MS compiler increments
+    locals after object construction. Maybe the clause above clarifies the
+    rationale behind this design choice.
+
+  * Page 267
+
+    Pointer to RTTI occupies a slot in the class' virtual function table.
+
+  * Page 269 - **References Are Not Pointers**
+
+    > The **dynamic_cast** of a class pointer type provides a true/false pair of
+    > alternative pathways during program execution:
+    >
+    >   * A return of an actual address means the dynamic type of the object is
+    >     confirmed and type-dependent actions may proceed.
+    >
+    >   * A return of 0, the universal address of no object, means alternative
+    >     logic can be applied to an object of uncertain dynamic type.
+    >
+    > The **dynamic_cast** operator can also be applied to a reference. The
+    > result of a non-type-safe cast, however, cannot be the same as for a
+    > pointer. Why? A reference cannot refer to "no object" the way a pointer
+    > does by having its value be set to 0.
+    >
+    > [...]
+    >
+    > Rather the following occurs:
+    >
+    >   * If the reference is actually referring to the appropriate derived
+    >     class or an object of a class subsequently derived from that class,
+    >     the downcast is performed and the program may proceed.
+    >
+    >   * If the reference is not actually a kind of the derived class, then
+    >     because returning 0 is not viable, a **bad_cast** exception is thrown.
 
