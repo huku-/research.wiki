@@ -1,6 +1,6 @@
 # List of interesting IRs
 
-* [LLVM Language Reference Manual](http://llvm.org/docs/LangRef.html#ret-instruction)
+* [LLVM Language Reference Manual](http://llvm.org/docs/LangRef.html)
 * [ESIL](https://github.com/radare/radare2book/blob/master/esil.md)
 * Valgrind's VEX
   * No documentation?
