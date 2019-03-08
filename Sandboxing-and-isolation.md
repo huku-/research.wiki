@@ -1,44 +1,57 @@
 My notes on **software** sandboxing and isolation mechanisms. For information on
-hardware features, have a look at [[Intel CPU security features]] and [[ARM CPU security features]].
+hardware features, have a look at [[Intel CPU security features]] and
+[[ARM CPU security features]].
 
 
 # 1. General notes
 
 Isolation mechanisms may be present in several layers of a computer system:
 
-Layer|Technology
------|----------
-Application|Userland CPU emulators, ptrace() based emulation, browser sandboxes etc.
-OS|cgroups, namespaces, jails, chroot(), jobs, etc.
-ISA|VT-x, AMD-V, SGX etc.
-Hardware|TPM, TrustZone
+ Layer       | Technology
+-------------|-----------------------------------------------------------------------
+ Application | Userland CPU emulators, `ptrace()` based emulation, browser sandboxes
+ OS          | cgroups, namespaces, jails, `chroot()`, jobs
+ ISA         | VT-x, AMD-V, SGX
+ Hardware    | TPM, TrustZone
+
 
 # 2. Unixoids
 
-
 ## 2.1 Common techniques
-
 
 ### 2.1.1 Resource limits
 
-Make sure the product of **RLIMIT_NPROC** times **RLIMIT_NOFILE** is lower than the system's maximum
-allowed number of file descriptors, so that a user cannot conduct file descriptor exhaustion
-attacks (yes, they can lead to elevation of privilege).
+Make sure the product of **RLIMIT\_NPROC** times **RLIMIT\_NOFILE** is lower
+than the system's maximum allowed number of file descriptors, so that a user
+cannot conduct file descriptor exhaustion attacks (yes, they can lead to
+elevation of privilege).
 
-For example, on Linux check **/proc/sys/fs/file-max** and **/proc/sys/net/ipv4/ip_local_port_range** and
-correlate with **ulimit -a** output.
+On Linux check the values in the following files:
+
+  * **/proc/sys/fs/file-max**
+  * **/proc/sys/net/ipv4/ip\_local\_port\_range**
+
+and correlate with the output of **ulimit -a**.
+
 
 ### 2.1.2 Mount options
 
-Although not intended for isolation purposes, some **mount** options like **ro** and **noexec**
-are usually used to restrict **chroot** and other forms of jails. Keep in mind that, unlike
-Linux, OpenBSD **does** allow loading shared libraries from **noexec** partitions.
+Although not intended for isolation purposes, some **mount** options like **ro**
+and **noexec** are usually used to restrict **chroot** and other forms of jails.
+Keep in mind that, unlike Linux, OpenBSD **does** allow loading shared libraries
+from **noexec** partitions.
 
-On most systems, only certain directories holding system binaries (e.g. **/bin**, **/usr/bin** and so on) and shell scripts (e.g. **/etc/rc.d**, **/etc/init.d**) need to be
-executable. It would be ideal to be able to create separate partitions for these special directories and
-install the rest of the system in **noexec** partitions. However, having a separate partition for **/bin**, for example, makes a system unbootable, unless **initrd** is used, and even then it introduces certain complications.
+On most systems, only certain directories holding system binaries (e.g. **/bin**,
+**/usr/bin** and so on) and shell scripts (e.g. **/etc/rc.d**, **/etc/init.d**)
+need to be executable. It would be ideal to be able to create separate
+partitions for these special directories and install the rest of the system in
+**noexec** partitions. However, having a separate partition for **/bin**, for
+example, makes a system unbootable, unless **initrd** is used, and even then it
+introduces certain complications.
 
-The following is an experimental shell script for Linux systems, which allows for achieving this result by (ab)using certain **mount** features. It can be used as a boot script on a Debian installation or as a standalone utility.
+The following is an experimental shell script for Linux systems, which allows
+for achieving this result by (ab)using certain **mount** features. It can be
+used as a boot script on a Debian installation or as a standalone utility.
 
 ```sh
 #!/bin/bash
@@ -191,9 +204,11 @@ main $@
 
 ### 2.1.3 Chroot jails
 
-Probably one of the [oldest](https://en.wikipedia.org/wiki/Chroot#History) isolation mechanisms.
+Probably one of the [oldest](https://en.wikipedia.org/wiki/Chroot#History)
+isolation mechanisms.
 
-Is [deboostrap](https://wiki.debian.org/Debootstrap) a good choice for building jails?
+Is [deboostrap](https://wiki.debian.org/Debootstrap) a good choice for building
+jails?
 
 
 ## 2.2 Linux specific mechanisms
@@ -203,52 +218,69 @@ This section contains notes on various Linux kernel features used by
 can be found [here](https://www.stgraber.org/2014/01/01/lxc-1-0-security-features/).
 
 
-### 2.2.1 Control groups
+### 2.2.1 Control groups v1
 
-  Use **cgroup.procs** to have all threads of an application transfered in the target control group.
-  Otherwise, use **tasks** (see [this](https://www.kernel.org/doc/Documentation/cgroups/cgroups.txt) 
-  for more information).
+Complete documentation on control groups v1 (**cgroup-v1**) may be found
+[here](http://lxr.free-electrons.com/source/Documentation/cgroup-v1/).
 
-  * [memory](http://lxr.free-electrons.com/source/Documentation/cgroups/memory.txt)
-  
-    Can be used to limit and monitor user and kernel memory usage. Protects against a bunch of
-    attacks involving physical memory exhaustion that may result in local root exploits (I've
-    actually seen that in a friend's exploit).
+Use **cgroup.procs** to have all threads of an application transfered in the
+target control group, otherwise, use **tasks**!
+
+  * [devices](https://www.kernel.org/doc/Documentation/cgroup-v1/devices.txt)
+
+    May be used to filter `mknod()` and `open()` to device nodes.
+
+  * [memory](https://www.kernel.org/doc/Documentation/cgroup-v1/memory.txt)
+
+    Can be used to limit and monitor user and kernel memory usage. May be used
+    to protect against a bunch of attacks involving physical memory exhaustion
+    that may result in local root exploits (I've actually seen that in a
+    friend's exploit).
 
     Probably useful for detecting abrupt increases of memory usage which may be
     the result of heap spraying attacks.
 
-    > RSS pages are accounted at page\_fault unless they've already been accounted
-    for earlier.
+    > RSS pages are accounted at page\_fault unless they've already been
+    > accounted for earlier.
 
-    Does it protect against VM space exhaustion via **MEM_NORESERVE**?
+    Does it protect against VM space exhaustion via `MEM_NORESERVE`?
 
-
-  * [net\_cls](http://lxr.free-electrons.com/source/Documentation/cgroups/net_cls.txt) & 
-    [net\_prio](http://lxr.free-electrons.com/source/Documentation/cgroups/net_prio.txt)
+  * [net\_cls](https://www.kernel.org/doc/Documentation/cgroup-v1/net_cls.txt) &
+    [net\_prio](https://www.kernel.org/doc/Documentation/cgroup-v1/net_prio.txt)
 
     Allows for classifying network traffic coming from specific control groups.
     Classified traffic can be handled by **tc** and **iptables**.
 
     To solve [this problem](https://lists.linuxcontainers.org/pipermail/lxc-users/2014-June/007142.html):
-      * Install a [recent kernel](https://www.kernel.org/pub/linux/kernel/v3.x/linux-3.18.7.tar.xz)
-      * Add support for **CONFIG_NETFILTER_XT_MATCH_CGROUP**
-      * Install a [recent snapshot](http://ftp.netfilter.org/pub/iptables/snapshot/iptables-20150226.tar.bz2) 
-        of **iptables**
+      * Install a recent kernel.
+      * Add support for `CONFIG_NETFILTER_XT_MATCH_CGROUP`.
+      * Install a recent snapshot of **iptables**.
 
-  * [freezer](https://www.kernel.org/doc/Documentation/cgroups/freezer-subsystem.txt)
+  * [freezer](https://www.kernel.org/doc/Documentation/cgroup-v1/freezer-subsystem.txt)
 
     Allows for pausing the tasks of a control group. May be useful for monitoring
     daemons which can use this subsystem to take snapshots of tasks that violate
     resource limits.
 
-### 2.2.2 Secure Computing Mode (a.k.a. seccomp)
+  * [pids](https://www.kernel.org/doc/Documentation/cgroup-v1/pids.txt)
 
-Secure Computing Mode (a.k.a. seccomp) can be configured either via **prctl()** or via the **seccomp()** system call.
+    Its ability to limit both `fork()` and `clone()` makes it superior to
+    **RLIMIT\_NPROC**.
 
-Code samples can be found in the kernel source tree [here](http://lxr.free-electrons.com/source/tools/testing/selftests/seccomp/) and [here](http://lxr.free-electrons.com/source/samples/seccomp/).
 
-A minimal sample that blocks **getpid()** is shown below:
+### 2.2.2 Control groups v2
+
+
+### 2.2.3 Secure Computing Mode (a.k.a. seccomp)
+
+Secure Computing Mode (a.k.a. **seccomp**) can be configured either via `prctl()`
+or via the `seccomp()` system call.
+
+Code samples can be found in the kernel source tree
+[here](http://lxr.free-electrons.com/source/tools/testing/selftests/seccomp/) and
+[here](http://lxr.free-electrons.com/source/samples/seccomp/).
+
+A minimal sample that blocks `getpid()` is shown below:
 
 ```c
 /* seccomp_example.c
@@ -332,17 +364,42 @@ _err:
 }
 ```
 
-### 2.2.3 Per-process securebits
 
-See https://lwn.net/Articles/280279/
+### 2.2.4 Per-process securebits
 
-### 2.2.4 POSIX capabilities
-
-
-## 2.3 Apple MacOS X
+See https://lwn.net/Articles/280279/ for a good overview.
 
 
-## 2.4 FreeBSD
+### 2.2.5 POSIX capabilities
+
+
+### 2.2.6 SELinux & SEAndroid
+
+[SELinux](https://selinuxproject.org/page/Main_Page) is a MAC system for Linux
+based on [LSM](https://www.kernel.org/doc/Documentation/security/LSM.txt).
+
+On desktop and server based Linux distributions (e.g. RedHat, CentOS, etc.)
+policy [sources](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/5/html/Deployment_Guide/sec-sel-policy-customizing.html)
+may be available. However, on Android systems, each vendor may have made its own
+modifications to the [upstream policy](https://android.googlesource.com/platform/external/sepolicy/+/master)
+provided by Google. Dumping the policy directly from the mobile device may allow
+for attack surface enumeration.
+
+To do that, make sure you clone the Android repository and use the **sesearch**
+utility found under **prebuilts/python/linux-x86/2.7.5/lib/python2.7/site-packages/setoolsgui/sesearch**.
+
+```sh
+$ adb pull /sys/fs/selinux/policy
+$ python sesearch -A policy > policy.txt
+```
+
+[SEAL](https://github.com/seandroid-analytics/seal) is also worth looking at.
+
+
+## 2.3 Apple MacOS X specific mechanisms
+
+
+## 2.4 FreeBSD specific mechanisms
 
 ### 2.4.1 FreeBSD jails
 
@@ -355,9 +412,11 @@ See https://lwn.net/Articles/280279/
 
 According to [this](https://msdn.microsoft.com/en-us/library/ms810603.aspx) article:
 
-> The dynamic heap provides serialization to avoid conflict among multiple threads accessing the same heap.
+> The dynamic heap provides serialization to avoid conflict among multiple
+> threads accessing the same heap.
 
-However multiple heaps can be used for isolation purposes too: 
+However multiple heaps can be used for isolation purposes too:
+
   * [Isolated Heap & Friends - Object Allocation Hardening in Web Browsers](https://labs.mwrinfosecurity.com/blog/2014/06/20/isolated-heap-friends---object-allocation-hardening-in-web-browsers/)
   * [Significant Flash exploit mitigations are live in v18.0.0.209](http://googleprojectzero.blogspot.gr/2015/07/significant-flash-exploit-mitigations_16.html)
 
@@ -393,7 +452,9 @@ See [this](http://mscerts.wmlcloud.com/windows/Windows%20Sysinternals%20%20%20Wi
   * Other
     * [Sandboxing](http://www.kernelthread.com/publications/security/sandboxing.html) at kernelthread.com
 
+
 # 5. Thanks
 
 Thanks fly to [argp](https://github.com/argp), [fotisl](https://github.com/fotisl)
 and [dcbz](https://github.com/dcbz) for their ideas and contributions.
+
