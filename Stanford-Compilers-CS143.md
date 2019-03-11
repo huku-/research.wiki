@@ -245,7 +245,7 @@ To directly construct the LR(1) DFA:
 
 [02] <https://web.stanford.edu/class/archive/cs/cs143/cs143.1128/lectures/05/Slides05.pdf>
 
-[03] <file:///Users/rootuser/Desktop/cs143.1128/lectures/06/Slides06.pdf>
+[03] <https://web.stanford.edu/class/archive/cs/cs143/cs143.1128/lectures/06/Slides06.pdf>
 
 [04] <https://www.sciencedirect.com/science/article/pii/0020019089900793>
 
