@@ -12,7 +12,111 @@ Feel free to mail me for any corrections or suggestions.
 
 ## Top-down parsing
 
-**TODO**
+### Graph-search with backtracking
+
+#### BFS (*Breadth First Search*) parsing
+
+1. Maintain a worklist of sentential forms, initially just the start symbol
+   ![bfs_alg_01]
+2. While the worklist isn't empty:
+   1. Remove an element ![bfs_alg_02] from the worklist
+   2. If it matches the target string, we're done. Otherwise, for each possible
+      string that can be derived in one step (i.e. ![bfs_alg_03]), add that
+      string to the worklist. Notice that ![bfs_alg_03] may consist of both
+      terminals and non-terminals.
+
+Parse tree is tracked in the worklist.
+
+BFS is very slow:
+
+* Wasted effort in expanding sentential forms that will never be matched
+* High branching factor
+
+[bfs_alg_01]: <http://chart.apis.google.com/chart?cht=tx&chl=S>
+[bfs_alg_02]: <http://chart.apis.google.com/chart?cht=tx&chl=A\\rightarrow\\gamma>
+[bfs_alg_03]: <http://chart.apis.google.com/chart?cht=tx&chl=\\gamma>
+
+
+#### Leftmost BFS parsing
+
+* Same as above but only considers lefmost derivations that match the input
+  string
+* Less wasted effort and branching factor
+* Will always find a valid parse of a program if one exists
+* Can be modified to find if a program can't be parseed
+* Left-recursion might result in exponential parsing time and memory
+
+
+#### Leftmost DFS (*Depth First Search*) parsing
+
+* Lower memory usage
+* High performance
+* Easy to implement
+* Fails on left-recursive grammars (but left-recursion can be automatically
+  eliminated)
+
+
+#### Comparison of graph search methods
+
+ BFS                               | DFS
+-----------------------------------|---------------------------------------------
+ Works on all grammars             | Works on grammars without left-recursion
+ Worst-case runtime is exponential | Worst-case runtime is exponential
+ Worst-case memory is exponential  | Worst-case memory is linear
+ Rarely used in practice           | Used in limited form as *recursive descent*
+
+
+### Predictive top-down parsing
+
+  * LL(1)
+    * L: Left-to-right scan of tokens
+    * L: Leftmost derivation
+    * 1 token of lookahead
+
+* Predictive top-down parsing is based on FIRST sets
+
+#### Computing FIRST sets
+
+epsilon-free FIRST
+The following *fixed-point iteration* or *transitive closure algorithm* can be used:
+
+1. For all non-terminals A, set FIRST(A) = { t | A -> tw for some w }
+2. Repeat until no changes occur
+   1. For each non-terminal A, for each production A -> Bw, set
+      FIRST(A) = FIRST(A) U FIRST(B)
+
+
+1. For all non-terminals A, set FIRST(A) = { t | A -> tw for some w }
+2. For all non-terminals A where A -> e is a production, add e to FIRST(A)
+3. Repeat until no changes occur
+  1. For each production A -> a where a is a string of non-terminals whose
+     FIRST sets contain e, set FIRST(A) = FIRST(A) U { e }
+  2. For each production A -> atw where a is a string of non-terminals whose FIRST
+     sets contain e, set FIRST(A) U { t }
+  3. For each production A -> aBw, where a is a string of non-terminals whose FIRST
+     sets contain e, set FIRST(A) = FIRST(A) U (FIRST(B) - {e})
+
+
+#### LL(1) table construction agorithm
+
+#### LL(1) parsing algorithm
+
+1. Initialize stack with S$
+2. Repeat until stack is empty
+  1. Let the next character of w be t
+  2. If the top of the stack is a terminal r
+     1. If r and t don't match, report an error
+     2. Otherwise consume t and pop r from the stack
+  3. If the top of the stack is a non-terminal A
+     1. If **T[A, t]** is undefined, report an error
+     2. Replace top of the stack with **T[A, t]**
+
+
+### Comparison of graph-search-based vs. predictive top-down parsing
+
+ Graph-search-based     | Predictive top down
+------------------------|---------------------
+ Can parse all grammars | Can parse limited number of grammars
 
 
 ## Bottom-up parsing
@@ -80,6 +184,7 @@ __**Algorithm \#2**__
 [lr0_dfa_01]: <http://chart.apis.google.com/chart?cht=tx&chl=S>
 [lr0_dfa_02]: <http://chart.apis.google.com/chart?cht=tx&chl=B\\rightarrow\\cdot\\gamma>
 [lr0_dfa_03]: <http://chart.apis.google.com/chart?cht=tx&chl=B\\rightarrow\\gamma>
+
 
 ### LR(0) parsing algorithm
 
