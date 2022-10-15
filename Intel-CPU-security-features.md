@@ -16,7 +16,7 @@ Quoting Volume 3A, 4-3, Paragraph 4.1.3:
 
 Interesting links:
 
-  * [WP: Safe or Not?](http://vulnfactory.org/blog/2011/08/12/wp-safe-or-not/)
+* [WP: Safe or Not?](http://vulnfactory.org/blog/2011/08/12/wp-safe-or-not/)
 
 
 ### NXE/XD (No-Execute Enable/Execute Disable) ([PDF](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html))
@@ -72,9 +72,9 @@ Quoting Volume 3A, 4-3, Paragraph 4.1.3:
 
 Interesting links:
 
-  * [Intel MPX support in the GCC compiler](https://gcc.gnu.org/wiki/Intel%20MPX%20support%20in%20the%20GCC%20compiler)
-  * [Intel Memory Protection Extensions (Intel MPX) for Linux](https://01.org/blogs/2016/intel-mpx-linux)
-  * [intel_mpx.txt](https://www.kernel.org/doc/Documentation/x86/intel_mpx.txt) in Linux Kernel documentation
+* [Intel MPX support in the GCC compiler](https://gcc.gnu.org/wiki/Intel%20MPX%20support%20in%20the%20GCC%20compiler)
+* [Intel Memory Protection Extensions (Intel MPX) for Linux](https://01.org/blogs/2016/intel-mpx-linux)
+* [intel_mpx.txt](https://www.kernel.org/doc/Documentation/x86/intel_mpx.txt) in Linux Kernel documentation
 
 ### SGX (Software Guard Extensions) ([PDF](https://software.intel.com/sites/default/files/329298-001.pdf))
 
@@ -86,8 +86,8 @@ Interesting links:
 
 Interesting links:
 
-  * [Intel Software Guard Extensions (SGX): A Researcher’s Primer](https://www.nccgroup.trust/uk/about-us/newsroom-and-events/blogs/2015/january/intel-software-guard-extensions-sgx-a-researchers-primer/)
-  * [CreateEnclave](https://msdn.microsoft.com/en-us/library/windows/desktop/mt592866(v=vs.85).aspx) function at MSDN
+* [Intel Software Guard Extensions (SGX): A Researcher’s Primer](https://www.nccgroup.trust/uk/about-us/newsroom-and-events/blogs/2015/january/intel-software-guard-extensions-sgx-a-researchers-primer/)
+* [CreateEnclave](https://msdn.microsoft.com/en-us/library/windows/desktop/mt592866(v=vs.85).aspx) function at MSDN
 
 ### Protection keys ([PDF](http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html))
 
