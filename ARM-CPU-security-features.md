@@ -17,4 +17,4 @@ Interesting links:
 
 * [The Arm64 memory tagging extension in Linux](https://lwn.net/Articles/834289/)
 * [Arm Memory Tagging Extension](https://source.android.com/docs/security/test/memory-safety/arm-mte)
-
+* [Memory Tagging Extension (MTE) in AArch64 Linux](https://docs.kernel.org/arm64/memory-tagging-extension.html)
